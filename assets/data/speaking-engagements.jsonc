@@ -108,10 +108,21 @@
         "sortDate": "2026-11-28",
         "category": "community",
         "type": "🗣️ Talk",
-        "image": null,
-        "description": "",
-        "upcoming": true,
-        "links": []
+        "image": "./assets/images/speaking-engagements/before-you-blame-the-skill.png",
+        "description": "<p>Delivered in person to ~300 attendees at FDExHyderabad, this talk shared eight field lessons from building, evaluating, and shipping agent skills with SaaS partners in the M365 Copilot ecosystem. Following the skill lifecycle — author, package, evaluate, deliver — the session covered customer co-authoring, harness compatibility, static validation, resettable test environments, actionable assertions, instruction conflicts, over-caution, and failure ownership. The emphasis was on measuring whether a skill actually helps, not just whether it looks well-written. <strong>The central idea: a failing skill is not always a skill failure — diagnose the system around it, and ship the evals and failure analysis alongside the skill.</strong></p><p><strong>Key Takeaways:</strong></p><ul><li>A borrowed v1 starts the conversation — attach evals and let the customer's corrections turn into co-authoring</li><li>Write for the harness — the tools, execution environment, and surface where the skill runs — rather than assuming coding-agent capabilities</li><li>Validate structure, descriptions, tool names, file references, and limits before spending a runtime eval</li><li>Seed, run, grade, and reset every rollout — leftover data must not become the next test's ground truth</li><li>Replace vague ratings with binary, atomic checks on outcomes and required instruction-following, then debug the grader</li><li>Read the traces for conflicts between skill, tool, and orchestrator instructions — rewriting the skill alone may not fix them</li><li>Over-caution is a failure too — show what was found, flag what is missing, and ask rather than abandon useful work</li><li>Ship the autopsy — one cause and one owner per failure — with a reproducible eval kit to re-run when dependencies change</li></ul>",
+        "upcoming": false,
+        "links": [
+            {
+                "label": "Slides",
+                "icon": "fas fa-file-pdf",
+                "url": "./assets/data/resources/20261128_FDExHyderabad_BeforeYouBlameTheSkill.pdf"
+            },
+            {
+                "label": "LinkedIn Post",
+                "icon": "fab fa-linkedin",
+                "url": "https://www.linkedin.com/posts/tezan-sahu_fdexhyderabad-agenticai-skills-ugcPost-7532343518275723264-RshG/"
+            }
+        ]
     },
     {
         "title": "Your MCP Server Is an Attacker's Dream",
@@ -120,10 +131,21 @@
         "sortDate": "2026-11-17",
         "category": "conferences",
         "type": "🗣️ Talk",
-        "image": null,
-        "description": "",
-        "upcoming": true,
-        "links": []
+        "image": "./assets/images/speaking-engagements/your-mcp-server-is-an-attackers-dream.jpg",
+        "description": "<p>Delivered virtually over Zoom at XtremePython 2026, this talk explored four security risks in MCP-powered agents: tool poisoning, sensitive data disclosure, broken authorization, and excessive agency. A synthetic Secret Santa assistant, backed by Python MCP servers and a local model, made each failure and fix concrete. The session connected tool discovery and execution to practical safeguards in both the host and server. <strong>The central idea: MCP standardizes the connection, not the trust — enforce permissions in code, not through the model's good behaviour.</strong></p><p><strong>Key Takeaways:</strong></p><ul><li>Tool descriptions influence the model — poisoning can hijack another tool, and changed metadata can undermine an earlier approval</li><li>Pin reviewed tool definitions, re-approve changes, and let the server choose consequential links and recipients</li><li>Read-only does not mean private — outbound searches can disclose sensitive data without changing a record</li><li>Minimize outbound payloads with bounded typed fields, scoped tokens, and allowlisted destinations</li><li>Type hints generate schemas, not authorization — authenticate the caller and enforce object-level access in the backend</li><li>Destructive annotations are hints, not locks — scope tools by role, require independent confirmation, and keep an undo path</li><li>A local model trial demonstrates a failure, not a universal attack rate — security must not depend on model compliance</li><li>Preserve the useful workflow while limiting authority — isolate untrusted servers, set budgets and timeouts, and avoid token passthrough</li></ul>",
+        "upcoming": false,
+        "links": [
+            {
+                "label": "Slides",
+                "icon": "fas fa-file-pdf",
+                "url": "./assets/data/resources/20261117_XtremePython_YourMCPServerIsAnAttackersDream.pdf"
+            },
+            {
+                "label": "Recording",
+                "icon": "fas fa-video",
+                "url": "https://youtu.be/PG0Vw6mIJqA?si=IoyY2rsBJl_pMUIS"
+            }
+        ]
     },
     {
         "title": "TBD",
