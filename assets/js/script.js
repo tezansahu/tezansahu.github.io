@@ -140,7 +140,7 @@ function initMarqueeAnimations() {
             content.appendChild(clone);
         });
 
-        if (content.matches('#vocal-covers, #artwork-gallery')) {
+        if (content.parentElement.classList.contains('interactive-marquee')) {
             initInteractiveMarquee(content, items.length);
             return;
         }
