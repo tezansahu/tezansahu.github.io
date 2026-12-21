@@ -148,16 +148,22 @@
         ]
     },
     {
-        "title": "TBD",
-        "venue": "TEDx SOIM | Hyderabad",
+        "title": "The Choice Point Between AI Dependence and Human Connection",
+        "venue": "TEDx SoIM | Hyderabad",
         "date": "December 2026",
         "sortDate": "2026-12-05",
         "category": "signature-stages",
         "type": "🗣️ Talk",
         "image": null,
-        "description": "",
-        "upcoming": true,
-        "links": []
+        "description": "<p>Delivered at TEDx SoIM to ~300 attendees at the School of Innovation &amp; Management, Hyderabad, this talk explored how we can use AI without losing out on the conversations that help us learn and develop our own judgement. <strong>Getting something done with AI doesn't necessarily mean we've learnt how to do it. Explaining a decision to someone who'll rely on it can reveal assumptions we didn't realise we'd made.</strong></p><p>The talk introduced the STEP framework and illustrated how an event organiser's questions about refunds and ticket sales could change both the way we build an AI assistant and how we plan an event budget.</p><p><strong>Key Takeaways:</strong></p><ul><li><strong>Start small:</strong> Pick one decision in an AI-assisted project that you'd like to understand better</li><li><strong>Talk it through:</strong> Explain your reasoning to someone who'll use the work and invite them to question your assumptions</li><li><strong>Edit your attempt:</strong> Act on what their questions uncover and check whether the change holds up in another case</li><li><strong>Pause to reflect:</strong> Close the AI chat and explain what changed, why, and what you still need to learn</li></ul>",
+        "upcoming": false,
+        "links": [
+            {
+                "label": "LinkedIn Post",
+                "icon": "fab fa-linkedin",
+                "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534498313350307840/"
+            }
+        ]
     },
     {
         "title": "Great with Words. Ready for Decisions?",

@@ -72,7 +72,7 @@ function initNavigation() {
 
 // Smooth scrolling for anchor links
 function initSmoothScrolling() {
-    const links = document.querySelectorAll('a[href^="#"]');
+    const links = document.querySelectorAll('a[href^="#"]:not([href="#research"])');
     
     links.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -673,6 +673,16 @@ function stripJsonComments(text) {
 }
 
 function loadSpeakingData() {
+    // The archive expands above Innovation. Don't pull visitors back if they move on.
+    let researchPending = location.hash === '#research';
+    const navigation = new AbortController();
+    const options = { passive: true, signal: navigation.signal };
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(type => {
+        window.addEventListener(type, () => { researchPending = false; }, options);
+    });
+    window.addEventListener('hashchange', () => {
+        researchPending = location.hash === '#research';
+    }, options);
     fetch('./assets/data/speaking-engagements.jsonc')
         .then(function(response) { return response.text(); })
         .then(function(text) {
@@ -690,7 +700,11 @@ function loadSpeakingData() {
             });
             renderUpcomingEngagements(upcoming);
             initializeSpeakingSection();
-        });
+            if (researchPending && location.hash === '#research') {
+                document.getElementById('research').scrollIntoView({ behavior: 'instant' });
+            }
+        })
+        .finally(() => navigation.abort());
 }
 
 function renderUpcomingEngagements(upcoming) {
@@ -873,7 +887,7 @@ function updateLoadMoreButton(totalFilteredItems) {
 }
 
 // Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+document.querySelectorAll('a[href^="#"]:not([href="#research"])').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));

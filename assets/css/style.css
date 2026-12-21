@@ -1167,6 +1167,7 @@ section {
 /* Research Section */
 .research {
     background: #fff;
+    scroll-margin-top: 80px;
 }
 
 .research-grid {
