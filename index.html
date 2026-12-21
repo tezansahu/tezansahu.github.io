@@ -31,6 +31,7 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/archives.css">
 </head>
 <body>
     <!-- Navigation -->
@@ -81,7 +82,7 @@
                     </p>
                     <div class="hero-cta">
                         <a href="#contact" class="btn-primary">Let's Connect</a>
-                        <a href="/beyond-code" class="btn-preview-book">
+                        <a href="/beyond-code.html" class="btn-preview-book">
                             <i class="fas fa-eye"></i>
                             Read My Book
                         </a>
@@ -140,7 +141,7 @@
                 <div class="highlight-card">
                     <i class="fas fa-star"></i>
                     <h3>Distinguished Speaker</h3>
-                    <p>50+ Talks & Workshops</p>
+                    <p>70+ Speaking Engagements</p>
                 </div>
                 <div class="highlight-card">
                     <i class="fas fa-graduation-cap"></i>
@@ -160,7 +161,7 @@
 
                     <div class="about-section">
                         <p><strong>🧠</strong> As a <strong>Top 0.1% AI & Data Science mentor</strong> on Topmate, I've guided hundreds through interviews, career transitions, and AI consulting.</p>
-                        <p><strong>🎤</strong> As a <strong>TEDx and PyConf speaker</strong>, I've delivered <strong>50+ talks and workshops</strong> across technology conferences, corporate forums, universities, and professional communities — on topics spanning AI agents, eval-driven development, data science, and career growth.</p>
+                        <p><strong>🎤</strong> As a <strong>TEDx and PyConf speaker</strong>, I've delivered <strong>70+ talks, workshops and panels</strong> across technology conferences, corporate forums, universities, and professional communities — on topics spanning AI agents, eval-driven development, data science, and career growth.</p>
                     </div>
 
                     <div class="about-section">
@@ -251,7 +252,7 @@
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Speaking Engagements</h2>
-                <div class="section-subtitle">Sharing ideas & insights on AI, data science, and career growth</div>
+                <div class="section-subtitle">I’ve spoken about AI, data science and career growth in classrooms, at conferences and twice on the TEDx stage.</div>
             </div>
             
             <!-- Speaking Stats -->
@@ -261,8 +262,8 @@
                     <div class="stat-label">Learners Reached</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">50+</div>
-                    <div class="stat-label">Events</div>
+                    <div class="stat-number">70+</div>
+                    <div class="stat-label">Speaking engagements</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-number">30+</div>
@@ -278,83 +279,39 @@
                 </div>
             </div>
 
-            <!-- Speaking Note -->
-            <div class="speaking-note">
-                <p><em>Talks, workshops, and panels for conferences, corporate forums, universities, and professional communities:</em></p>
+            <h3 class="minor-title">Featured Talks</h3>
+            <div class="featured-pair" id="speaking-grid"><p role="status">Loading featured talks...</p></div>
+            <div class="talk-topics">
+                <h3 class="minor-title">Topics I speak about</h3>
             </div>
+            <div class="archive-action"><a class="btn-primary" href="speaking.html">View all speaking engagements</a></div>
+            <details class="host">
+                <summary>Planning an event? Invite me to speak or copy my bio</summary>
+                <!-- Speaking CTA -->
+                <div class="speaking-cta">
+                    <h3>Interested in having me speak at your event?</h3>
+                    <p>I'd love to share insights on AI, data science, career development, and emerging technologies with your audience.</p>
+                    <a href="#contact" class="btn-primary">Get in Touch</a>
 
-            <!-- Filter Controls -->
-            <div class="speaking-controls">
-                <div class="speaking-controls-row">
-                    <div class="year-pills">
-                        <button class="year-pill active" data-year="all">All</button>
-                        <button class="year-pill" data-year="2026">2026</button>
-                        <button class="year-pill" data-year="2025">2025</button>
-                        <button class="year-pill" data-year="2024">2024</button>
-                        <button class="year-pill" data-year="2023">2023</button>
-                        <button class="year-pill" data-year="earlier">Earlier</button>
-                    </div>
-                    <div class="filter-dropdowns">
-                        <div class="filter-dropdown">
-                            <select id="forum-filter" class="filter-select">
-                                <option value="all">All Forums</option>
-                                <option value="signature-stages">✨ Signature Stages</option>
-                                <option value="conferences">🎯 Conferences</option>
-                                <option value="microsoft">🏢 @ Microsoft</option>
-                                <option value="community">🌐 Community</option>
-                                <option value="universities">🎓 Universities & Schools</option>
-                                <option value="edtech">📚 EdTech Platforms</option>
-                            </select>
+                    <!-- Speaker Bio -->
+                    <div class="speaker-bio">
+                        <div class="speaker-bio-header">
+                            <h3><i class="fas fa-id-badge"></i> Need a bio to introduce me?</h3>
+                            <button class="bio-copy-btn" id="bio-copy-btn" type="button">
+                                <i class="far fa-copy"></i><span>Copy</span>
+                            </button>
                         </div>
-                        <div class="filter-dropdown">
-                            <select id="format-filter" class="filter-select">
-                                <option value="all">All Formats</option>
-                                <option value="talk">🗣️ Talk</option>
-                                <option value="hands-on">🔬 Hands-on</option>
-                                <option value="podcast">🎙️ Podcast / Interview</option>
-                                <option value="panel">🎤 Panel</option>
-                            </select>
-                        </div>
+                        <p class="speaker-bio-hint">Grab this as-is, or trim it to fit your event, program brochure or stage intro.</p>
+                        <blockquote class="speaker-bio-text" id="speaker-bio-text">
+                            <p>Tezan is an Applied Scientist at <a href="https://www.microsoft.com/" target="_blank" rel="noopener">Microsoft</a>, where he leads evals across multiple AI products across <a href="https://www.microsoft.com/en-us/microsoft-365-copilot" target="_blank" rel="noopener">Microsoft 365 Copilot</a> extensibility — figuring out whether agents, connectors, and skills actually do what teams need them to, at scale. He has one granted US patent and nine filings in applied AI and publishes research on LLMs and agentic systems.</p>
+                            <p>Tezan is the author of <em><a href="/beyond-code.html">Beyond Code</a></em>, a national bestseller, and also writes <em><a href="https://lowpassfilter.substack.com/" target="_blank" rel="noopener">Low-Pass Filter</a></em>, a newsletter separating practical AI insights from hype.</p>
+                            <p>A <strong><a href="https://youtu.be/5IpsC_iVCdY" target="_blank" rel="noopener">TEDx</a> and PyConf speaker</strong>, he has delivered 70+ talks, workshops, and panels for technology conferences, corporate forums, universities, and professional communities. He has taught AI and data science to 25,000+ students and professionals, and is a <a href="https://topmate.io/tezan_sahu" target="_blank" rel="noopener">top AI &amp; Data Science mentor</a> on various platforms.</p>
+                            <p>An IIT Bombay graduate, he earned a B.Tech in Mechanical Engineering with a minor in Computer Science and Engineering, graduating Department Rank 1 and Institute Rank 2.</p>
+                            <p>Outside technology, he is a trained vocalist, an avid reader, and a visual artist who has held three solo painting exhibitions.</p>
+                        </blockquote>
                     </div>
                 </div>
-                <div class="search-bar">
-                    <input type="text" id="speaking-search" placeholder="Search engagements..." class="search-input">
-                    <i class="fas fa-search search-icon"></i>
-                </div>
-            </div>
-
-            <!-- Speaking Grid (populated dynamically from speaking-engagements.jsonc) -->
-            <div class="speaking-grid" id="speaking-grid"></div>
-
-            <!-- Load More Button -->
-            <div class="load-more-section">
-                <button class="load-more-btn" id="load-more-btn">Load More Engagements</button>
-            </div>
-
-            <!-- Speaking CTA -->
-            <div class="speaking-cta">
-                <h3>Interested in having me speak at your event?</h3>
-                <p>I'd love to share insights on AI, data science, career development, and emerging technologies with your audience.</p>
-                <a href="#contact" class="btn-primary">Get in Touch</a>
-
-                <!-- Speaker Bio -->
-                <div class="speaker-bio">
-                    <div class="speaker-bio-header">
-                        <h3><i class="fas fa-id-badge"></i> Need a bio to introduce me?</h3>
-                        <button class="bio-copy-btn" id="bio-copy-btn" type="button">
-                            <i class="far fa-copy"></i><span>Copy</span>
-                        </button>
-                    </div>
-                    <p class="speaker-bio-hint">Grab this as-is, or trim it to fit your event, program brochure or stage intro.</p>
-                    <blockquote class="speaker-bio-text" id="speaker-bio-text">
-                        <p>Tezan is an Applied Scientist at <a href="https://www.microsoft.com/" target="_blank" rel="noopener">Microsoft</a>, where he leads evals across multiple AI products across <a href="https://www.microsoft.com/en-us/microsoft-365-copilot" target="_blank" rel="noopener">Microsoft 365 Copilot</a> extensibility — figuring out whether agents, connectors, and skills actually do what teams need them to, at scale. He holds multiple US patents in applied AI and publishes research on LLMs and agentic systems.</p>
-                        <p>Tezan is the author of <em><a href="/beyond-code">Beyond Code</a></em>, a national bestseller, and also writes <em><a href="https://lowpassfilter.substack.com/" target="_blank" rel="noopener">Low-Pass Filter</a></em>, a newsletter separating practical AI insights from hype.</p>
-                        <p>A <strong><a href="https://youtu.be/5IpsC_iVCdY" target="_blank" rel="noopener">TEDx</a> and PyConf speaker</strong>, he has delivered 50+ talks, workshops, and panels for technology conferences, corporate forums, universities, and professional communities. He has taught AI and data science to 25,000+ students and professionals, and is a <a href="https://topmate.io/tezan_sahu" target="_blank" rel="noopener">top AI &amp; Data Science mentor</a> on various platforms.</p>
-                        <p>An IIT Bombay graduate, he earned a B.Tech in Mechanical Engineering with a minor in Computer Science and Engineering, graduating Department Rank 1 and Institute Rank 2.</p>
-                        <p>Outside technology, he is a trained vocalist, an avid reader, and a visual artist who has held three solo painting exhibitions.</p>
-                    </blockquote>
-                </div>
-            </div>
+            </details>
         </div>
     </section>
 
@@ -362,35 +319,11 @@
     <section class="research innovation" id="research">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Innovation</h2>
-                <div class="section-subtitle">Patents and papers pushing the boundaries of AI</div>
+                <h2 class="section-title">Research &amp; Innovation</h2>
+                <div class="section-subtitle">My work in applied AI covers search, personalization and how we build and evaluate AI agents in real products.</div>
             </div>
 
-            <!-- Patents -->
-            <div class="innovation-subsection">
-                <div class="innovation-subsection-header">
-                    <h3 class="innovation-subsection-title">
-                        <i class="fas fa-certificate"></i> Patents
-                    </h3>
-                    <span class="innovation-count" id="patents-count"></span>
-                </div>
-                <div class="innovation-list" id="patents-list">
-                    <div class="innovation-loading">Loading patents…</div>
-                </div>
-            </div>
-
-            <!-- Papers (research & industry tracks, workshops, posters, tutorials, journals) -->
-            <div class="innovation-subsection">
-                <div class="innovation-subsection-header">
-                    <h3 class="innovation-subsection-title">
-                        <i class="fas fa-file-alt"></i> Papers
-                    </h3>
-                    <span class="innovation-count" id="papers-count"></span>
-                </div>
-                <div class="innovation-list" id="papers-list">
-                    <div class="innovation-loading">Loading papers…</div>
-                </div>
-            </div>
+            <div id="themes"><p role="status">Loading research topics...</p></div>
         </div>
     </section>
 
@@ -925,7 +858,7 @@
                         <div class="writing-badge">National Bestseller on Amazon</div>
                         <h3>Beyond Code: A Practical Guide for Data Scientists, Analysts & Engineers</h3>
                         <p>In the rapidly evolving world of data science, technical skills alone aren't enough. "Beyond Code" bridges the gap between technical prowess and professional success, offering actionable insights for modern Data Scientists, Analysts & Engineers.</p>
-                        <a href="/beyond-code" class="btn-primary">Grab Your Copy →</a>
+                        <a href="/beyond-code.html" class="btn-primary">Grab Your Copy →</a>
                     </div>
                     <div class="writing-card newsletter-featured">
                         <div class="writing-badge">New Newsletter</div>
@@ -1468,55 +1401,6 @@
         </div>
     </div>
 
-    <!-- Innovation Modal (Patents & Papers) -->
-    <div id="innovationModal" class="innovation-modal">
-        <div class="innovation-modal-content">
-            <span class="innovation-modal-close">&times;</span>
-            <div class="innovation-modal-header">
-                <div class="innovation-modal-badges">
-                    <span class="innovation-modal-type" id="modalInnovationType"></span>
-                    <span class="innovation-modal-status" id="modalInnovationStatus"></span>
-                    <span class="innovation-modal-archival" id="modalInnovationArchival"></span>
-                </div>
-                <h3 id="modalInnovationTitle"></h3>
-                <p class="innovation-modal-subtitle" id="modalInnovationSubtitle"></p>
-                <div class="innovation-modal-meta">
-                    <span class="innovation-modal-venue" id="modalInnovationVenue"></span>
-                    <span class="innovation-modal-date" id="modalInnovationDate"></span>
-                    <span class="innovation-modal-identifier" id="modalInnovationIdentifier"></span>
-                </div>
-                <div class="innovation-modal-primary-link" id="modalInnovationPrimaryLink"></div>
-            </div>
-            <div class="innovation-modal-body">
-                <div class="innovation-modal-section" id="modalInnovationDescriptionSection">
-                    <div class="innovation-description-header">
-                        <h4 id="modalInnovationDescriptionHeading">Overview</h4>
-                        <div class="innovation-description-toggle" id="modalInnovationDescriptionToggle" role="tablist" aria-label="Choose description style">
-                            <button type="button" class="innovation-toggle-btn active" data-view="summary" role="tab" aria-selected="true">
-                                <i class="fas fa-lightbulb"></i> In Plain English
-                            </button>
-                            <button type="button" class="innovation-toggle-btn" data-view="abstract" role="tab" aria-selected="false">
-                                <i class="fas fa-flask"></i> Technical Abstract
-                            </button>
-                        </div>
-                    </div>
-                    <div id="modalInnovationDescription"></div>
-                </div>
-                <div class="innovation-modal-section" id="modalInnovationAuthorsSection">
-                    <h4 id="modalInnovationAuthorsHeading">Co-Authors</h4>
-                    <p id="modalInnovationAuthors"></p>
-                </div>
-                <div class="innovation-modal-section" id="modalInnovationTagsSection">
-                    <div class="innovation-modal-tags" id="modalInnovationTags"></div>
-                </div>
-                <div class="innovation-modal-section" id="modalInnovationLinksSection">
-                    <h4>More Links</h4>
-                    <div class="innovation-modal-links" id="modalInnovationLinks"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Artwork Modal -->
     <div id="artworkModal" class="artwork-modal">
         <div class="artwork-modal-content">
@@ -1533,6 +1417,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/archives.js"></script>
+    <script src="assets/js/script.js?v=archives"></script>
 </body>
 </html>

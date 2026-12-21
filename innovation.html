@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research &amp; Innovation | Tezan Sahu</title>
+    <meta name="description" content="My work in applied AI covers search, personalization and how we build and evaluate AI agents in real products.">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Research &amp; Innovation | Tezan Sahu">
+    <meta property="og:description" content="My work in applied AI covers search, personalization and how we build and evaluate AI agents in real products.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tezansahu.com/innovation.html">
+    <meta property="og:image" content="https://tezansahu.com/assets/images/website-preview.png">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Research &amp; Innovation | Tezan Sahu">
+    <meta name="twitter:description" content="My work in applied AI covers search, personalization and how we build and evaluate AI agents in real products.">
+    <meta name="twitter:image" content="https://tezansahu.com/assets/images/website-preview.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/ts-logo-square.png">
+    <link rel="apple-touch-icon" href="assets/images/ts-logo-square.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/archives.css">
+</head>
+<body class="archive-page">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/#home">
+                    <img src="assets/images/ts-logo-square.png" alt="TS Logo" class="nav-logo-img">
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="/#home" class="nav-link">Home</a>
+                <a href="/#about" class="nav-link">About</a>
+                <a href="speaking.html" class="nav-link">Speaking</a>
+                <a href="innovation.html" aria-current="page" class="nav-link">Innovation</a>
+                <a href="/#services" class="nav-link">Services</a>
+                <a href="/#experience" class="nav-link">Experience</a>
+                <a href="/#writing" class="nav-link">Writing</a>
+                <a href="/#testimonials" class="nav-link">Testimonials</a>
+                <a href="/#creative" class="nav-link">Creative</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Innovation Section - Patents & Research Papers -->
+        <section class="research innovation" id="research">
+            <div class="container">
+                <a class="back" href="/#research"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to homepage</a>
+                <div class="section-header">
+                    <h1 class="section-title">Research &amp; Innovation</h1>
+                    <div class="section-subtitle">My work in applied AI covers search, personalization and how we build and evaluate AI agents in real products.</div>
+                </div>
+
+                <!-- Patents -->
+                <div class="innovation-subsection" id="patents">
+                    <div class="innovation-subsection-header">
+                        <h3 class="innovation-subsection-title">
+                            <i class="fas fa-certificate"></i> Patents
+                        </h3>
+                        <span class="innovation-count" id="patents-count"></span>
+                    </div>
+                    <aside class="awards" aria-label="Microsoft patent awards">
+                        <figure><img src="assets/images/innovation/patent-cubes.jpg" width="688" height="766" alt="My stack of Microsoft patent cubes"><figcaption>Microsoft gives inventors a cube for each patent filing.</figcaption></figure>
+                        <figure><img src="assets/images/innovation/patent-gear.png" width="562" height="626" alt="Microsoft gear plaque for my search autosuggest patent"><figcaption>I received this gear when my search autosuggest patent was granted.</figcaption></figure>
+                    </aside>
+                    <div class="innovation-list" id="patents-list">
+                        <div class="innovation-loading">Loading patents…</div>
+                    </div>
+                </div>
+
+                <!-- Papers (research & industry tracks, workshops, posters, tutorials, journals) -->
+                <div class="innovation-subsection" id="papers">
+                    <div class="innovation-subsection-header">
+                        <h3 class="innovation-subsection-title">
+                            <i class="fas fa-file-alt"></i> Research Papers
+                        </h3>
+                        <span class="innovation-count" id="papers-count"></span>
+                    </div>
+                    <div class="innovation-list" id="papers-list">
+                        <div class="innovation-loading">Loading papers…</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 Tezan Sahu. All rights reserved.</p>
+                </div>
+                <div class="footer-right">
+                    <p>Built with ❤️ and ☕</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Innovation Modal (Patents & Papers) -->
+    <div id="innovationModal" class="innovation-modal">
+        <div class="innovation-modal-content">
+            <span class="innovation-modal-close">&times;</span>
+            <div class="innovation-modal-header">
+                <div class="innovation-modal-badges">
+                    <span class="innovation-modal-type" id="modalInnovationType"></span>
+                    <span class="innovation-modal-status" id="modalInnovationStatus"></span>
+                    <span class="innovation-modal-archival" id="modalInnovationArchival"></span>
+                </div>
+                <h3 id="modalInnovationTitle"></h3>
+                <p class="innovation-modal-subtitle" id="modalInnovationSubtitle"></p>
+                <div class="innovation-modal-meta">
+                    <span class="innovation-modal-venue" id="modalInnovationVenue"></span>
+                    <span class="innovation-modal-date" id="modalInnovationDate"></span>
+                    <span class="innovation-modal-identifier" id="modalInnovationIdentifier"></span>
+                </div>
+                <div class="innovation-modal-primary-link" id="modalInnovationPrimaryLink"></div>
+            </div>
+            <div class="innovation-modal-body">
+                <div class="innovation-modal-section" id="modalInnovationDescriptionSection">
+                    <div class="innovation-description-header">
+                        <h4 id="modalInnovationDescriptionHeading">Overview</h4>
+                        <div class="innovation-description-toggle" id="modalInnovationDescriptionToggle" role="tablist" aria-label="Choose description style">
+                            <button type="button" class="innovation-toggle-btn active" data-view="summary" role="tab" aria-selected="true">
+                                <i class="fas fa-lightbulb"></i> In Plain English
+                            </button>
+                            <button type="button" class="innovation-toggle-btn" data-view="abstract" role="tab" aria-selected="false">
+                                <i class="fas fa-flask"></i> Technical Abstract
+                            </button>
+                        </div>
+                    </div>
+                    <div id="modalInnovationDescription"></div>
+                </div>
+                <div class="innovation-modal-section" id="modalInnovationAuthorsSection">
+                    <h4 id="modalInnovationAuthorsHeading">Co-Authors</h4>
+                    <p id="modalInnovationAuthors"></p>
+                </div>
+                <div class="innovation-modal-section" id="modalInnovationTagsSection">
+                    <div class="innovation-modal-tags" id="modalInnovationTags"></div>
+                </div>
+                <div class="innovation-modal-section" id="modalInnovationLinksSection">
+                    <h4>More Links</h4>
+                    <div class="innovation-modal-links" id="modalInnovationLinks"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/archives.js"></script>
+    <script src="assets/js/script.js?v=archives"></script>
+</body>
+</html>

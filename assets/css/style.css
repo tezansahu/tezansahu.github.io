@@ -1934,8 +1934,19 @@ section {
     transition: transform 0.4s ease;
 }
 
-.speaking-card:hover .speaking-image img {
+.speaking-card:hover .speaking-image img:not([src$="/tedx-soim.jpg"]) {
     transform: scale(1.05);
+}
+
+/* Keep the SoIM sign above the speaker visible in both photo frames. */
+:is(.speaking-image, .speaking-modal-image):has(img[src$="/tedx-soim.jpg"]) {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.speaking-image img[src$="/tedx-soim.jpg"] + .speaking-category {
+    top: auto;
+    bottom: 15px;
 }
 
 /* Image Coming Soon Placeholder */

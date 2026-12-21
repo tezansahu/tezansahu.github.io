@@ -44,9 +44,22 @@
 //                     | "Technical Report" | "Demo"
 //                 Rendered as the colored pill on the card (replaces the old "Published" status).
 //                 Unknown values still render with a neutral slate pill.
-//   archival      true (default) | false  — shows an unobtrusive badge in the modal header.
+//   archival      true (default) | false | null (proceedings status not confirmed)
 [
     // ---------------------------- PATENTS ----------------------------
+    {
+        "type": "patent",
+        "status": "filed",
+        "title": "Behavioral Qualification and Failure Attribution for AI Agent Plugins",
+        "subtitle": "Testing a plugin across AI products and finding who can fix a failure",
+        "venue": "Filed at USPTO",
+        "date": "Filed Nov 13, 2026",
+        "sortDate": "2026-11-13",
+        "summary": "A skill tells an AI agent how to do a task, and a plugin packages skills with tools that connect the agent to business apps. A software partner can build a plugin that works in one AI product and fails in another. Before publishing it, who needs to fix what?\n\nThink of an agentic factory that helps partners discover which tasks to support, write the skills and package them into a plugin. This invention focuses on how the factory tests that plugin across products and traces failures back to their source.\n\nThe factory runs the same tests on the same plugin in a reference environment and in each product’s own setup for running agents, called a harness. It compares the results to identify whether the plugin developer or the product team should investigate, or whether there’s too little evidence to tell. If the plugin or its environment changes, the factory reruns only the affected checks before deciding whether the plugin is ready to publish.",
+        "abstract": "Technology is described for an agentic plugin-lifecycle system that manages plugin packages for use by artificial-intelligence agents. The system can obtain an evaluation apparatus and execute the same plugin package using the same evaluation apparatus in a canonical reference harness and a target agent harness associated with a surface. The system compares corresponding evaluation outcomes to identify a failure and determine an attribution indicating an applicable source of corrective action or insufficient evidence for attribution. Evidence from plugin-lifecycle operations is maintained with applicable recorded conditions and used to determine qualification, publication readiness, and lifecycle state as distinct determinations. A change to a plugin package version or an applicable recorded condition can cause dependent evidence to become stale. Based on dependency information, the system can identify affected evaluation or qualification work and reperform the affected work without reperforming unaffected work.",
+        "coInventors": ["Himani Arora", "Vinci Lee", "Ashish Singh", "Akhil Abburu", "Guru Prakash Singh"],
+        "tags": ["AI Agents", "Agent Plugins", "Agent Evaluation", "Failure Attribution", "Agent Skills"]
+    },
     {
         "type": "patent",
         "status": "granted",
@@ -175,15 +188,86 @@
     // TODO: Adjust `format` and `archival` for each entry to match reality.
     {
         "type": "paper",
-        "format": "Preprint",
-        "archival": false,
+        "format": "Workshop Paper",
+        "archival": null,
+        "title": "How to Ask the People Who Do the Work: Eliciting Requirements for Role-Specific Agent Skills",
+        "subtitle": "How to decide whom to interview and which tasks to turn into agent skills",
+        "venue": "Accepted at RAISE Workshop, co-located with ICSE 2027",
+        "date": "Apr 2027",
+        "sortDate": "2027-04",
+        "summary": "When you build an AI assistant for a profession, whose version of the job do you teach it? A developer might describe how to pick up an unfinished task. A team lead might explain how to plan a release. If you keep asking people with the same responsibilities, their answers can start to repeat while whole parts of the job remain invisible.\n\nHow many interviews are enough? We worked backwards from the tasks a team can’t afford to miss. The less often a task comes up, and the less risk you’re willing to take of missing it, the more interviews you should plan for. We found that the order of interviews mattered, too. A string of interviews that uncovered nothing new was a poor reason to stop if some roles were still missing from the conversation.\n\nOur guide recommends talking to people across roles early, then asking those who perform each task to walk through how they do it and where their approaches differ. To decide which skills to build first, we compared tasks that seemed equally well suited to AI. The strongest candidates were the ones that repeatedly slowed people down and where help would make the biggest difference.",
+        "abstract": "Vendors now ship AI agents per profession as role-specific plugins: bundles of agent skills, natural-language procedures that an agent loads on demand and carries out with the profession's tools. Published guidance authors each skill from one person's practice, and vendors do not disclose how practitioners' knowledge was gathered. We propose interviewing practitioners instead, which raises three requirements questions: which recurring tasks (scenarios) they perform, how each scenario differs across the organizations that adopt the plugin, and when the people building the plugin can stop interviewing. We make four contributions. First, we frame these questions as three decisions under a limited interview budget. Second, we propose a method for each decision: a fixed interview template with a statistical stopping rule, a score that ranks scenarios by AI opportunity, and a rule that merges the ways of working several practitioners share into one skill. Third, we replay the 31 interviews behind a shipped plugin for software engineering teams, which covers 18 scenarios. Fourth, we distill the method into an interview playbook. In the replay, the original interview order needed a median of 16 interviews to hear all 18 scenarios, against 9 in random order, mostly because it began with brief discovery conversations. Because some scenarios belong to leads, interviewing individual contributors first made the stopping rule fire too early in 99% of orderings, against 18% with leads first. A simulated online recruitment policy did no better than random order.",
+        "coAuthors": [
+            "Vishwam Rajagopal",
+            "Himani Arora"
+        ],
+        "tags": [
+            "Agent Skills",
+            "Requirements Engineering",
+            "AI Agents",
+            "Practitioner Interviews"
+        ]
+    },
+    {
+        "type": "paper",
+        "format": "Workshop Paper",
+        "archival": null,
+        "title": "Great Expectations: Authoring Assertions to Evaluate Enterprise Agent Skills",
+        // Enable once the repository is public:
+        // "links": [{"label": "Code", "url": "https://github.com/tezansahu/connector-skills-evalset-authoring-toolkit", "icon": "fab fa-github"}],
+        "subtitle": "Writing checks that distinguish mistakes by the agent from mistakes in the test",
+        "venue": "Accepted at AgentVerify Workshop, co-located with ICSE 2027",
+        "date": "Apr 25, 2027",
+        "sortDate": "2027-04-25",
+        "summary": "You ask an AI assistant for a stock price but forget to name the company. It asks which one you mean. A test that always expects a price marks that sensible reply wrong. Now the team has a reason to change the very behavior it wanted.\n\nHow do you write a test that accepts a valid alternative but catches a convincing guess? We start with the decisions an agent has to make as it follows a skill, the instructions for a task. For each path it could take, we spell out one expectation at a time. Each check, called an assertion, must be something a grader can verify from the evidence it receives. If the user names the company, for instance, the grader needs a way to check the price, not just whether the reply contains a number.\n\nWhen we investigated failed tests, we found that faulty checks and missing data often made correct behavior look wrong. Fixing those tests first helped us separate problems with how the agent used its tools from problems with how it interpreted or presented the results.",
+        "abstract": "Agent skills package a workflow or a body of expertise as instructions, scripts and resources that an agent loads when a task calls for it. A skill needs two kinds of evaluation. Triggering evaluations check that the agent loads the skill for the right requests, and public guidance for them is mature. Behavior evaluations check what the agent does once the skill is loaded, and are graded either with generic quality scores on rating scales or with binary assertions, each stating one expectation of a correct answer. Assertions say what to fix, but guidance asks that they be objectively verifiable and says little about how to write them. Yet an assertion that fails correct answers or passes wrong ones misdirects every fix it suggests. The problem is sharpest for skills that use connectors, integrations increasingly built on the Model Context Protocol (MCP) through which an agent acts on business systems that the evaluator does not own. We report how we author assertions for such connector skills in industry. Because 94% of the skills we evaluate describe conditional steps that branch on data, failures or user input, we model evaluation so that each assertion is judged against the path the run actually took and against the evidence the grader actually receives. We state six properties of a well-formed assertion and two authoring checks, with domain-specific rules, and tag each assertion with the kind of expectation it checks so that failures point at what to fix. An authoring toolkit, available in an anonymous repository, encodes these rules in agent skills that write assertions and seed synthetic test data, gated by automated checks and improved by periodic human review. Its authoring workflow has produced 4,500+ assertions on 25+ connectors. On the eight connectors prioritized for launch, a review of every failed assertion attributed a third of failures to the test setup, and repairs made with the toolkit cut those failures from 259 to 46. Because most rules do not depend on connectors, they carry over to assertions for other skills and AI features.",
+        "coAuthors": [
+            "Vinci Lee",
+            "Himani Arora",
+            "Ashish Singh"
+        ],
+        "tags": [
+            "Agent Evaluation",
+            "Agent Skills",
+            "Assertions",
+            "Connectors",
+            "MCP"
+        ]
+    },
+    {
+        "type": "paper",
+        "format": "Workshop Paper",
+        "archival": null,
+        "title": "Give Me a Concept, I'll Give You a Judge: Autonomous, Research-Grounded Synthesis and Validation of LLM-Judge Instruments for Subjective Quality",
+        // Enable once the repository is public:
+        // "links": [{"label": "Code", "url": "https://github.com/MadhumithaBasetti/metricforge", "icon": "fab fa-github"}],
+        "subtitle": "Turning a subjective quality into a set of checks an AI judge can apply",
+        "venue": "Accepted at GenAI&SE Workshop, co-located with ISEC 2027",
+        "date": "Feb 18, 2027",
+        "sortDate": "2027-02-18",
+        "summary": "Teams often ask one AI model to judge another’s work. But if you ask a model to score how realistic a simulated customer sounds, it might reward fluent dialogue even when the customer forgets why they called. How do you know the score measures the quality you care about?\n\nDesigning a good scoring guide usually takes a panel of experts. We asked how much of that work AI could do on its own. Our system, MetricForge, starts with a short description of a quality and draws on published research to turn it into specific checks. For a simulated customer, one check asks whether their messages near the end of the conversation still move them toward their original goal. MetricForge tries the checks on examples, revises those that fail and flags problems it can’t resolve.\n\nIn early tests, different AI models gave more consistent scores with these guides. They could still agree for the wrong reasons. The benefit for a team is that it can inspect which checks shaped a score and challenge them before using that score to make a product decision.",
+        "abstract": "LLMs are increasingly used to evaluate AI product quality at scale, yet their rubrics are often written ad hoc without evidence that they measure the intended concept. Measurement theory offers a remedy: define observable checks, construct an instrument, and validate it. This usually requires human experts.\n\nWe present MetricForge, an autonomous pipeline that turns a one-line concept description into a research-grounded, auditable instrument. An LLM expert panel decomposes the concept into patterns and binary-default observables. The pipeline compiles these checks into a judge prompt and uses scripts to aggregate scores. Validation tests the instrument on example cases and sends failed checks back for bounded, stage-specific revision. We apply MetricForge to simulated-user conversation quality, agent response quality, and AI-opportunity assessment, reporting confidential enterprise findings qualitatively. In a preliminary comparison of three judge methods on two 200-item synthetic datasets, three lower-cost models agreed most when using MetricForge.\n\nThe project repository contains the instruments, prompts, synthetic datasets, and evaluation code:\n\nhttps://github.com/MadhumithaBasetti/metricforge.\n\nAccess is restricted, with public release planned upon acceptance.",
+        "coAuthors": [
+            "Madhumitha Basetti"
+        ],
+        "tags": [
+            "Agent Evaluation",
+            "LLM Judges",
+            "Measurement",
+            "Generative AI"
+        ]
+    },
+    {
+        "type": "paper",
+        "format": "Industry Track",
+        "archival": null,
         "title": "Packaged, But Not Portable: Why Conforming to the Agent Plugin Standard Is Rare, and Why Conforming Would Not Be Enough",
         "subtitle": "A large-scale study of agent-plugin conformance and the missing foundations for safe composition",
-        "venue": "arXiv Preprint",
-        "date": "Sep 2026",
-        "sortDate": "2026-09-20",
+        "venue": "Accepted at ISEC 2027, Industry Innovations Track",
+        "date": "Feb 18–20, 2027",
+        "sortDate": "2027-02-18",
         "identifier": "arXiv:2609.23809",
-        "summary": "This independent study asks whether the emerging Agent Plugins standard is being adopted — and whether conformance alone would make plugins genuinely portable across coding agents. To answer that, it builds AgentPluginZoo, a provenance-tracked corpus of 68,072 plugin bundles from 30,655 repositories. Only 6.2% validate against the standard, although most failures are shallow: 96.6% would load after adding one missing boilerplate field. The deeper problem is composition. Many conforming bundles would lose author-declared information, and 81% of capability-exporting bundles share a capability name with another plugin without any namespace or precedence rule to resolve the collision. The paper proposes four additions for an interoperable ecosystem: qualified capability identity, a declared capability surface, precedence rules, and explicit inter-plugin relations.",
+        "summary": "A plugin adds abilities to a coding assistant. Suppose you install one that reviews code for bugs and another that checks your team’s coding conventions. Both call their reviewer “code-reviewer”. When you switch assistants, can you count on the same reviewer answering your request?\n\nA common packaging standard promises to let developers ship one plugin for different assistants. I wanted to know whether developers were following it and whether following it would solve this problem. I found that many plugins fell short for a surprisingly simple reason: a missing field in the file that describes the plugin. Adding it would let most of them load. But even plugins that followed the standard could use the same name for different jobs, and the standard gave assistants no rule for choosing between them.\n\nI propose letting users specify which plugin’s reviewer they want. Developers could also declare what their plugins provide, which other plugins they need and which command takes priority when names clash. That would make it possible to predict how a plugin will behave alongside the tools a team already uses.",
         "abstract": "Coding agents are extended by plugins: installable bundles that ship skills, sub-agents, commands, hooks, and tool servers. On 24 July 2026, an open specification (Agent Plugins v1.0.0) standardised how such a bundle is laid out and described, so that one plugin could run on any agent. We ask the two questions a practitioner would ask of it: is the ecosystem adopting the standard, and if a plugin did conform, would that be enough to make it work alongside the other plugins a user has installed?\n\nWe answer both by building AgentPluginZoo, a provenance-tracked corpus of 68,072 plugin bundles across 30,655 repositories, released with its discovery ledger, scoring code, and analysis. Only 6.2% validate, but the gap is shallow rather than structural: 96.6% would load after adding one missing boilerplate field. The real cost lands elsewhere. 40.2% would load while the specification obliges the client to discard fields their authors wrote, mostly declarations of what the plugin ships. Moreover, conformance settles nothing for the second question: 81% of capability-exporting bundles share a name with another plugin, with no namespace or precedence rule to decide which one answers.\n\nThis paper argues the community standardised a packaging format when composition needs a model, names the four concepts such a model must add — qualified capability identity, a declared capability surface, a precedence rule, and inter-plugin relations — and shows they fit an additive v1.1 profile of the same specification rather than a competing standard. Recommendations follow for practitioners packaging extensions today and for the people evolving the standard, chief among them that conformance must be made observable before it can become common.",
         "tags": ["AI Agents", "Agent Plugins", "Extensibility", "Interoperability", "Software Engineering"],
         "primaryLink": {

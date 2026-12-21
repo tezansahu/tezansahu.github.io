@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initMarqueeAnimations();
     
     // Testimonial modal functionality
-    initTestimonialModal();
+    if (document.getElementById('testimonialModal')) initTestimonialModal();
     
     // Speaking modal functionality
     initSpeakingModal();
@@ -595,7 +595,7 @@ let allSpeakingData = [];
 
 // Initialize speaking section
 document.addEventListener('DOMContentLoaded', function() {
-    loadSpeakingData();
+    if (document.getElementById('speaking')) loadSpeakingData();
     initSpeakerBioCopy();
 });
 
@@ -683,7 +683,7 @@ function loadSpeakingData() {
     window.addEventListener('hashchange', () => {
         researchPending = location.hash === '#research';
     }, options);
-    fetch('./assets/data/speaking-engagements.jsonc')
+    fetch('./assets/data/speaking-engagements.jsonc', { cache: 'no-cache' })
         .then(function(response) { return response.text(); })
         .then(function(text) {
             var data = JSON.parse(stripJsonComments(text));
@@ -699,11 +699,12 @@ function loadSpeakingData() {
                 return (a.sortDate || '9999-99').localeCompare(b.sortDate || '9999-99');
             });
             renderUpcomingEngagements(upcoming);
-            initializeSpeakingSection();
-            if (researchPending && location.hash === '#research') {
+            renderSpeaking();
+            if (researchPending && location.hash === '#research' && document.getElementById('research')) {
                 document.getElementById('research').scrollIntoView({ behavior: 'instant' });
             }
         })
+        .catch(error => showArchiveError('speaking', error))
         .finally(() => navigation.abort());
 }
 
@@ -748,6 +749,11 @@ function renderUpcomingEngagements(upcoming) {
 function createSpeakingCard(item, index) {
     var card = document.createElement('div');
     card.className = 'speaking-card';
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    card.addEventListener('keydown',e=>{
+        if (e.key==='Enter'||e.key===' ') { e.preventDefault(); card.click(); }
+    });
     card.dataset.category = item.category;
     card.dataset.sortDate = item.sortDate;
     card.dataset.index = index;
@@ -822,6 +828,10 @@ function initializeSpeakingSection() {
         loadMoreBtn.addEventListener('click', loadMoreItems);
     }
 
+    const forum = new URLSearchParams(location.search).get('forum');
+    if (forum && forumSelect && Array.from(forumSelect.options).some(o => o.value === forum)) {
+        currentForum = forumSelect.value = forum;
+    }
     // Initial render
     filterSpeakingItems();
 }
@@ -872,6 +882,9 @@ function filterSpeakingItems() {
     }
 
     updateLoadMoreButton(filtered.length);
+    document.getElementById('result-count').textContent = filtered.length
+        ? `Showing ${Math.min(visibleItems,filtered.length)} of ${filtered.length} engagements`
+        : 'No matches. Try a different topic or filter.';
 }
 
 function loadMoreItems() {
@@ -1115,26 +1128,25 @@ var currentInnovationDescription = { summary: '', abstract: '' };
 function initInnovationSection() {
     var patentsList = document.getElementById('patents-list');
     var papersList = document.getElementById('papers-list');
-    if (!patentsList && !papersList) return;
+    if (!patentsList && !papersList && !document.getElementById('themes')) return;
 
-    fetch('./assets/data/innovation.jsonc')
+    fetch('./assets/data/innovation.jsonc', { cache: 'no-store' })
         .then(function(response) { return response.text(); })
         .then(function(text) {
             var data = JSON.parse(stripJsonComments(text));
             allInnovationData = data;
-            renderInnovationLists();
-            initInnovationModal();
+            renderResearch();
         })
         .catch(function(err) {
-            console.error('Failed to load innovation data:', err);
+            showArchiveError('research',err);
             if (patentsList) patentsList.innerHTML = '<div class="innovation-empty">Unable to load patents right now.</div>';
             if (papersList) papersList.innerHTML = '<div class="innovation-empty">Unable to load papers right now.</div>';
         });
 }
 
 function renderInnovationLists() {
-    var patents = allInnovationData.filter(function(i) { return i.type === 'patent'; });
-    var papers = allInnovationData.filter(function(i) { return i.type === 'paper'; });
+    var patents = allInnovationData.filter(i => i.type === 'patent');
+    var papers = allInnovationData.filter(i => i.type === 'paper');
 
     // Newest first
     var byDateDesc = function(a, b) {
@@ -1298,12 +1310,15 @@ function renderInnovationCollaborators(item) {
 
 // Render the description section with a Plain-English / Technical toggle.
 // The toggle only appears when BOTH `summary` and `abstract` are present.
+let descriptionTimer;
 function renderInnovationDescription(item) {
     var section = document.getElementById('modalInnovationDescriptionSection');
     var heading = document.getElementById('modalInnovationDescriptionHeading');
     var toggle = document.getElementById('modalInnovationDescriptionToggle');
     var desc = document.getElementById('modalInnovationDescription');
     if (!section || !heading || !toggle || !desc) return;
+    clearTimeout(descriptionTimer);
+    desc.style.opacity = '1';
 
     var summary = item.summary || '';
     var abstract = item.abstract || '';
@@ -1362,8 +1377,9 @@ function switchDescriptionView(view) {
         : currentInnovationDescription.summary;
 
     // Subtle fade to make the swap feel intentional.
+    clearTimeout(descriptionTimer);
     desc.style.opacity = '0';
-    setTimeout(function() {
+    descriptionTimer = setTimeout(function() {
         renderParagraphs(desc, text);
         desc.style.opacity = '1';
     }, 120);
@@ -1441,8 +1457,8 @@ function openInnovationModal(index) {
 
     var archivalEl = document.getElementById('modalInnovationArchival');
     if (archivalEl) {
-        if (item.type === 'paper') {
-            // Default archival=true if omitted.
+        if (item.type === 'paper' && item.archival !== null) {
+            // An explicit null means proceedings status is not yet confirmed.
             var isArchival = item.archival !== false;
             archivalEl.textContent = isArchival ? 'Archival' : 'Non-archival';
             archivalEl.className = 'innovation-modal-archival ' + (isArchival ? 'is-archival' : 'is-non-archival');

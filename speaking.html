@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaking Engagements | Tezan Sahu</title>
+    <meta name="description" content="I’ve spoken about AI, data science and career growth in classrooms, at conferences and twice on the TEDx stage.">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Speaking Engagements | Tezan Sahu">
+    <meta property="og:description" content="I’ve spoken about AI, data science and career growth in classrooms, at conferences and twice on the TEDx stage.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tezansahu.com/speaking.html">
+    <meta property="og:image" content="https://tezansahu.com/assets/images/website-preview.png">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Speaking Engagements | Tezan Sahu">
+    <meta name="twitter:description" content="I’ve spoken about AI, data science and career growth in classrooms, at conferences and twice on the TEDx stage.">
+    <meta name="twitter:image" content="https://tezansahu.com/assets/images/website-preview.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/ts-logo-square.png">
+    <link rel="apple-touch-icon" href="assets/images/ts-logo-square.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/archives.css">
+</head>
+<body class="archive-page">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/#home">
+                    <img src="assets/images/ts-logo-square.png" alt="TS Logo" class="nav-logo-img">
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="/#home" class="nav-link">Home</a>
+                <a href="/#about" class="nav-link">About</a>
+                <a href="speaking.html" aria-current="page" class="nav-link">Speaking</a>
+                <a href="innovation.html" class="nav-link">Innovation</a>
+                <a href="/#services" class="nav-link">Services</a>
+                <a href="/#experience" class="nav-link">Experience</a>
+                <a href="/#writing" class="nav-link">Writing</a>
+                <a href="/#testimonials" class="nav-link">Testimonials</a>
+                <a href="/#creative" class="nav-link">Creative</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Speaking Section -->
+        <section class="speaking" id="speaking">
+            <div class="container">
+                <a class="back" href="/#speaking"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to homepage</a>
+                <div class="section-header">
+                    <h1 class="section-title">Speaking Engagements</h1>
+                    <div class="section-subtitle">I’ve spoken about AI, data science and career growth in classrooms, at conferences and twice on the TEDx stage.</div>
+                </div>
+
+                <!-- Speaking Stats -->
+                <div class="speaking-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">25,000+</div>
+                        <div class="stat-label">Learners Reached</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">70+</div>
+                        <div class="stat-label">Speaking engagements</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Forums</div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Engagements (populated dynamically) -->
+                <div class="upcoming-engagements" id="upcoming-engagements" style="display: none;">
+                    <h3 class="upcoming-title"><i class="fas fa-calendar-alt"></i> Upcoming</h3>
+                    <div class="marquee-container upcoming-marquee-container">
+                        <div class="upcoming-grid" id="upcoming-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Speaking Note -->
+                <div class="speaking-note">
+                    <a class="host-link" href="#organizers">Invite me to speak or copy my bio</a>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="speaking-controls">
+                    <div class="speaking-controls-row">
+                        <div class="year-pills">
+                            <button class="year-pill active" data-year="all">All</button>
+                            <button class="year-pill" data-year="2026">2026</button>
+                            <button class="year-pill" data-year="2025">2025</button>
+                            <button class="year-pill" data-year="2024">2024</button>
+                            <button class="year-pill" data-year="2023">2023</button>
+                            <button class="year-pill" data-year="earlier">Earlier</button>
+                        </div>
+                        <div class="filter-dropdowns">
+                            <div class="filter-dropdown">
+                                <select id="forum-filter" aria-label="Forum" class="filter-select">
+                                    <option value="all">All Forums</option>
+                                    <option value="tedx">TEDx</option>
+                                    <option value="conferences">🎯 Conferences</option>
+                                    <option value="microsoft">🏢 @ Microsoft</option>
+                                    <option value="community">🌐 Community</option>
+                                    <option value="universities">🎓 Universities & Schools</option>
+                                    <option value="edtech">📚 EdTech Platforms</option>
+                                </select>
+                            </div>
+                            <div class="filter-dropdown">
+                                <select id="format-filter" aria-label="Format" class="filter-select">
+                                    <option value="all">All Formats</option>
+                                    <option value="talk">🗣️ Talk</option>
+                                    <option value="hands-on">🔬 Hands-on</option>
+                                    <option value="podcast">🎙️ Podcast / Interview</option>
+                                    <option value="panel">🎤 Panel</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="speaking-search" aria-label="Search engagements" placeholder="Search engagements..." class="search-input">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Speaking Grid (populated dynamically from speaking-engagements.jsonc) -->
+                <p id="result-count" role="status">Loading engagements...</p>
+                <div class="speaking-grid" id="speaking-grid"></div>
+
+                <!-- Load More Button -->
+                <div class="load-more-section">
+                    <button class="load-more-btn" id="load-more-btn">Load More Engagements</button>
+                </div>
+
+                <!-- Speaking CTA -->
+                <div class="speaking-cta" id="organizers">
+                    <h3>Interested in having me speak at your event?</h3>
+                    <p>I'd love to share insights on AI, data science, career development, and emerging technologies with your audience.</p>
+                    <a href="/#contact" class="btn-primary">Get in Touch</a>
+
+                    <!-- Speaker Bio -->
+                    <div class="speaker-bio">
+                        <div class="speaker-bio-header">
+                            <h3><i class="fas fa-id-badge"></i> Need a bio to introduce me?</h3>
+                            <button class="bio-copy-btn" id="bio-copy-btn" type="button">
+                                <i class="far fa-copy"></i><span>Copy</span>
+                            </button>
+                        </div>
+                        <p class="speaker-bio-hint">Grab this as-is, or trim it to fit your event, program brochure or stage intro.</p>
+                        <blockquote class="speaker-bio-text" id="speaker-bio-text">
+                            <p>Tezan is an Applied Scientist at <a href="https://www.microsoft.com/" target="_blank" rel="noopener">Microsoft</a>, where he leads evals across multiple AI products across <a href="https://www.microsoft.com/en-us/microsoft-365-copilot" target="_blank" rel="noopener">Microsoft 365 Copilot</a> extensibility — figuring out whether agents, connectors, and skills actually do what teams need them to, at scale. He has one granted US patent and nine filings in applied AI and publishes research on LLMs and agentic systems.</p>
+                            <p>Tezan is the author of <em><a href="/beyond-code.html">Beyond Code</a></em>, a national bestseller, and also writes <em><a href="https://lowpassfilter.substack.com/" target="_blank" rel="noopener">Low-Pass Filter</a></em>, a newsletter separating practical AI insights from hype.</p>
+                            <p>A <strong><a href="https://youtu.be/5IpsC_iVCdY" target="_blank" rel="noopener">TEDx</a> and PyConf speaker</strong>, he has delivered 70+ talks, workshops, and panels for technology conferences, corporate forums, universities, and professional communities. He has taught AI and data science to 25,000+ students and professionals, and is a <a href="https://topmate.io/tezan_sahu" target="_blank" rel="noopener">top AI &amp; Data Science mentor</a> on various platforms.</p>
+                            <p>An IIT Bombay graduate, he earned a B.Tech in Mechanical Engineering with a minor in Computer Science and Engineering, graduating Department Rank 1 and Institute Rank 2.</p>
+                            <p>Outside technology, he is a trained vocalist, an avid reader, and a visual artist who has held three solo painting exhibitions.</p>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 Tezan Sahu. All rights reserved.</p>
+                </div>
+                <div class="footer-right">
+                    <p>Built with ❤️ and ☕</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Speaking Modal -->
+    <div id="speakingModal" class="speaking-modal">
+        <div class="speaking-modal-content">
+            <span class="speaking-modal-close">&times;</span>
+            <div class="speaking-modal-header">
+                <div class="speaking-modal-image" id="modalSpeakingImage"></div>
+                <div class="speaking-modal-info">
+                    <div class="speaking-modal-category" id="modalSpeakingCategory"></div>
+                    <h3 id="modalSpeakingTitle"></h3>
+                    <div class="speaking-modal-venue" id="modalSpeakingVenue"></div>
+                    <div class="speaking-modal-date" id="modalSpeakingDate"></div>
+                </div>
+            </div>
+            <div class="speaking-modal-body">
+                <div class="speaking-modal-links" id="modalSpeakingLinks"></div>
+                <div class="speaking-modal-description" id="modalSpeakingDescription"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/archives.js"></script>
+    <script src="assets/js/script.js?v=archives"></script>
+</body>
+</html>
