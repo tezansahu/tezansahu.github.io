@@ -1938,15 +1938,10 @@ section {
     transform: scale(1.05);
 }
 
-/* Keep the SoIM sign above the speaker visible in both photo frames. */
+/* Keep the full TEDx SoIM sign visible in the archive and talk modal. */
 :is(.speaking-image, .speaking-modal-image):has(img[src$="/tedx-soim.jpg"]) {
     height: auto;
     aspect-ratio: 16 / 9;
-}
-
-.speaking-image img[src$="/tedx-soim.jpg"] + .speaking-category {
-    top: auto;
-    bottom: 15px;
 }
 
 /* Image Coming Soon Placeholder */
