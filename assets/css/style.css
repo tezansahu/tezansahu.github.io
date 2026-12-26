@@ -372,6 +372,40 @@ p {
     position: relative;
 }
 
+.resume-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 19px;
+    border-radius: 30px;
+    background: #133155;
+    color: white;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.resume-badge {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 14px 24px;
+    background: white;
+    color: #133155;
+    border: 2px solid #FFC444;
+    box-shadow: 0 5px 24px rgba(16, 35, 59, 0.27);
+}
+
+.resume-link:hover,
+.resume-link:focus-visible {
+    background: #FFC444;
+    color: #133155;
+}
+
 .profile-image {
     width: 420px;
     height: 420px;
@@ -830,6 +864,39 @@ section {
     margin: 0 auto;
 }
 
+.resume-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 30px;
+    margin-bottom: 24px;
+    background: white;
+    color: #133155;
+    border: 1px solid #dee6ef;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(19, 49, 85, 0.06);
+}
+
+.resume-card > i {
+    font-size: 1.75rem;
+    background: #fff3d6;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.resume-card h3 {
+    font-size: 1.25rem;
+}
+
+.resume-card p {
+    color: #556679;
+    font-size: 0.875rem;
+}
+
+.resume-card .resume-link {
+    margin-left: auto;
+}
+
 .accordion-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1124,6 +1191,25 @@ section {
 
 /* Responsive Accordion */
 @media (max-width: 768px) {
+    .resume-card {
+        padding: 18px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .resume-card > i {
+        font-size: 1.375rem;
+        padding: 12px;
+    }
+
+    .resume-card h3 {
+        font-size: 1.0625rem;
+    }
+
+    .resume-card .resume-link {
+        width: 100%;
+    }
+
     .accordion-wrapper {
         grid-template-columns: 1fr;
         gap: 1rem;
@@ -3380,8 +3466,12 @@ section {
         left: 0;
     }
 
+    .hero {
+        padding-bottom: 8rem;
+    }
+
     .hero-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         text-align: center;
         gap: 2rem;
     }
@@ -3526,14 +3616,10 @@ section {
         font-size: 0.75rem;
     }
 
-    .profile-image {
-        width: 320px;
-        height: 320px;
-    }
-
+    .profile-image,
     .image-bg {
-        width: 320px;
-        height: 320px;
+        width: min(320px, 100vw - 4rem);
+        height: min(320px, 100vw - 4rem);
     }
 }
 
